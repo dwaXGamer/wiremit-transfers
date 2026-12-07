@@ -250,6 +250,7 @@ def test_web_page_is_served_with_security_headers(client):
     assert "<title>Transfers</title>" in response.text
     assert "default-src 'self'" in response.headers["Content-Security-Policy"]
     assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["Cache-Control"] == "no-cache"
 
 
 def test_api_docs_still_work(client):

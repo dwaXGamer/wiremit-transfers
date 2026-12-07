@@ -55,6 +55,9 @@ async def security_headers(request: Request, call_next):
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "no-referrer"
+    # The browser must check with the server before reusing a saved copy
+    # (a cheap 304 if nothing changed), so it never shows an old page or old data.
+    response.headers["Cache-Control"] = "no-cache"
     # The web page may only load scripts and styles from this server: no inline
     # code, no third parties, so injected <script> tags cannot run.
     # /docs is left out because FastAPI's docs page loads Swagger UI from a CDN.
