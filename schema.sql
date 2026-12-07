@@ -7,7 +7,7 @@ CREATE TABLE customers (
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- emails are unique regardless of case (Dwayne@ and dwayne@ are one person)
+-- emails are unique regardless of case (Tendai@ and tendai@ are one person)
 CREATE UNIQUE INDEX customers_email_lower_uq ON customers (lower(email));
 
 CREATE TABLE recipients (

@@ -1,7 +1,7 @@
 """API tests. They use the sample data from seed.sql:
 
-customer 1 (Dwayne) owns recipients 1 and 2, customer 2 (Rumbi) owns recipient 3,
-customer 4 (Nyasha) has no transfers. Transfer 1 is PENDING, transfer 4 is PAID.
+customer 1 (Tendai) owns recipients 1 and 2, customer 2 (Rudo) owns recipient 3,
+customer 4 (Tariro) has no transfers. Transfer 1 is PENDING, transfer 4 is PAID.
 """
 
 import pytest
@@ -226,7 +226,7 @@ def test_list_unknown_customer_gives_404(client):
 def test_list_customers(client):
     response = client.get("/customers")
     assert response.status_code == 200
-    assert response.json()[0] == {"id": 1, "fullName": "Dwayne Mhlanga"}
+    assert response.json()[0] == {"id": 1, "fullName": "Tendai Moyo"}
     assert "email" not in response.json()[0]  # names only, no personal contact details
 
 
