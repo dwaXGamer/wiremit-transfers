@@ -40,6 +40,12 @@ class TransferCreate(CamelModel):
     amount: Amount
 
 
+class Quote(CamelModel):
+    amount: Decimal
+    fee: Decimal
+    total: Decimal
+
+
 class Customer(CamelModel):
     # No email: the list is public in this first version, so it shares names only.
     id: int

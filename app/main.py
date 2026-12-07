@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path as FilePath
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Path, Request
+from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -15,7 +15,16 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.db import create_pool, get_conn
 from app.fees import calculate_fee
-from app.models import MAX_BIGINT, Customer, Recipient, Status, Transfer, TransferCreate
+from app.models import (
+    MAX_BIGINT,
+    Amount,
+    Customer,
+    Quote,
+    Recipient,
+    Status,
+    Transfer,
+    TransferCreate,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("wiremit")
@@ -102,6 +111,17 @@ def health(request: Request):
         logger.warning("health check failed: %s", exc)
         return JSONResponse(status_code=503, content={"status": "error", "error": "Database unreachable"})
     return {"status": "ok"}
+
+
+@app.get("/quote", response_model=Quote)
+def quote(amount: Annotated[Amount, Query()]):
+    """Fee and total for an amount, without creating anything.
+
+    The web page calls this while you type, so the browser never does money
+    maths itself: the fee rule lives in one place (app/fees.py).
+    """
+    fee = calculate_fee(amount)
+    return Quote(amount=amount, fee=fee, total=amount + fee)
 
 
 @app.post("/transfers", status_code=201, response_model=Transfer)
