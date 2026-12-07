@@ -15,12 +15,14 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.db import create_pool, get_conn
 from app.fees import calculate_fee
+from app.reports import MONTHLY_TOTALS, NEVER_SENT, PENDING_OVER_ONE_HOUR
 from app.models import (
     MAX_BIGINT,
     Amount,
     Customer,
     Quote,
     Recipient,
+    Reports,
     Status,
     Transfer,
     TransferCreate,
@@ -214,6 +216,16 @@ def list_customer_transfers(customer_id: PathId, conn: Conn, status: Status | No
         params.append(status.value)
     sql += " ORDER BY created_at DESC, id DESC"  # id breaks ties between equal times
     return conn.execute(sql, params).fetchall()
+
+
+@app.get("/reports", response_model=Reports)
+def get_reports(conn: Conn):
+    """The three Task 1 queries from queries.sql, for the web page. Read only."""
+    return {
+        "pending_over_one_hour": conn.execute(PENDING_OVER_ONE_HOUR).fetchall(),
+        "monthly_totals": conn.execute(MONTHLY_TOTALS).fetchall(),
+        "never_sent": conn.execute(NEVER_SENT).fetchall(),
+    }
 
 
 # The web page (web/index.html) is served at "/". Mounted last, so the API routes above win.

@@ -23,7 +23,7 @@ FROM ${PYTHON_IMAGE} AS test
 ENV PATH="/opt/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /srv
 COPY --from=dev-builder /opt/venv /opt/venv
-COPY pyproject.toml schema.sql seed.sql ./
+COPY pyproject.toml schema.sql seed.sql queries.sql ./
 COPY app ./app
 COPY web ./web
 COPY tests ./tests
@@ -36,6 +36,7 @@ FROM ${PYTHON_IMAGE} AS runtime
 ENV PATH="/opt/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /srv
 COPY --from=builder /opt/venv /opt/venv
+COPY queries.sql ./
 COPY app ./app
 COPY web ./web
 

@@ -67,3 +67,36 @@ class Transfer(CamelModel):
     total: Decimal
     status: Status
     created_at: datetime
+
+
+# ---------------------------------------------------------------- reports (queries.sql)
+
+
+class PendingReportRow(CamelModel):
+    id: int
+    customer: str
+    recipient: str
+    amount: Decimal
+    fee: Decimal
+    total: Decimal
+    created_at: datetime
+
+
+class MonthlyTotalRow(CamelModel):
+    id: int
+    full_name: str
+    total_amount: Decimal
+    total_fees: Decimal
+
+
+class NeverSentRow(CamelModel):
+    # Query (c) also returns the email. It is left out here on purpose:
+    # the web page has no login yet, so it shares names only.
+    id: int
+    full_name: str
+
+
+class Reports(CamelModel):
+    pending_over_one_hour: list[PendingReportRow]
+    monthly_totals: list[MonthlyTotalRow]
+    never_sent: list[NeverSentRow]

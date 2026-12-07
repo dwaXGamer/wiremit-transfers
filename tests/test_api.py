@@ -4,6 +4,9 @@ customer 1 (Tendai) owns recipients 1 and 2, customer 2 (Rudo) owns recipient 3,
 customer 4 (Tariro) has no transfers. Transfer 1 is PENDING, transfer 4 is PAID.
 """
 
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
 import pytest
 from psycopg import OperationalError
 
@@ -273,3 +276,48 @@ def test_quote_rejects_bad_amount(client, amount):
     response = client.get("/quote", params={"amount": amount})
     assert response.status_code == 400
     assert response.json()["details"][0]["field"] == "amount"
+
+
+# ---------------------------------------------------------------- GET /reports (queries.sql)
+
+
+def test_reports_pending_over_one_hour(client):
+    rows = client.get("/reports").json()["pendingOverOneHour"]
+    # Transfers 1 (3 hours old) and 2 (90 minutes). Transfer 3 is only 10 minutes old.
+    assert [r["id"] for r in rows] == [1, 2]
+    assert rows[0]["customer"] == "Tendai Moyo"
+    assert rows[0]["recipient"] == "Dwayne Mhlanga"
+    assert rows[0]["total"] == "103.00"
+
+
+def test_reports_monthly_totals(client):
+    harare_now = datetime.now(ZoneInfo("Africa/Harare"))
+    if harare_now.day == 1 and harare_now.hour < 8:
+        pytest.skip("seed transfers from the last 7 hours may fall in last month")
+    rows = client.get("/reports").json()["monthlyTotals"]
+    # FAILED (500) and CANCELLED (300) transfers are not counted.
+    assert rows == [
+        {"id": 2, "fullName": "Rudo Ncube", "totalAmount": "1250.50", "totalFees": "37.52"},
+        {"id": 1, "fullName": "Tendai Moyo", "totalAmount": "216.67", "totalFees": "7.00"},
+        {"id": 3, "fullName": "Farai Chikomo", "totalAmount": "10.00", "totalFees": "2.00"},
+    ]
+
+
+def test_reports_never_sent_shares_no_email(client):
+    rows = client.get("/reports").json()["neverSent"]
+    assert rows == [{"id": 4, "fullName": "Tariro Dube"}]
+
+
+def test_reports_follow_a_cancel(client):
+    client.patch("/transfers/1/cancel")
+    rows = client.get("/reports").json()["pendingOverOneHour"]
+    assert [r["id"] for r in rows] == [2]
+
+
+def test_queries_file_must_hold_three_queries(tmp_path):
+    from app.reports import load_queries
+
+    broken = tmp_path / "queries.sql"
+    broken.write_text("-- only one\nSELECT 1;\n")
+    with pytest.raises(RuntimeError, match="found 1"):
+        load_queries(broken)
