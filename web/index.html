@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transfers</title>
+  <meta name="description" content="Send USD to saved recipients with the exact fee shown before you pay.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="hero-band">
+    <header class="wrap nav">
+      <a class="brand" href="/" aria-label="Transfers home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" />
+          <path d="M9 16h12m-4.5-5 5 5-5 5" />
+        </svg>
+        <span>Transfers</span>
+      </a>
+      <span id="health" class="health" role="status"><span class="dot"></span><span class="label">Checking API</span></span>
+    </header>
+
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <p class="eyebrow">USD transfers</p>
+        <h1>Send money with every cent on show.</h1>
+        <p class="lead">A 3% fee, never less than $2.00. You see the exact fee and total before you send, worked out by the server to the cent.</p>
+        <ul class="promises">
+          <li><span class="tick" aria-hidden="true"></span>Exact decimal maths, no rounding surprises</li>
+          <li><span class="tick" aria-hidden="true"></span>Amounts from $10.00 to $1,000.00</li>
+          <li><span class="tick" aria-hidden="true"></span>Cancel any transfer while it is pending</li>
+        </ul>
+        <label class="sender">
+          <span>Sending as</span>
+          <select id="customer" aria-label="Customer"></select>
+        </label>
+      </div>
+
+      <form id="new-transfer" class="composer" novalidate aria-labelledby="composer-title">
+        <h2 id="composer-title">New transfer</h2>
+
+        <fieldset class="recipients">
+          <legend>Send to</legend>
+          <div id="recipient-list" class="chips"></div>
+        </fieldset>
+
+        <label class="amount-field" for="amount">
+          <span class="field-label">Amount</span>
+          <span class="amount-box">
+            <span class="currency" aria-hidden="true">$</span>
+            <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off"
+                   placeholder="0.00" aria-describedby="quote-note">
+            <span class="code">USD</span>
+          </span>
+        </label>
+
+        <dl class="quote" aria-live="polite">
+          <div><dt id="receives-label">They receive</dt><dd id="q-amount">-</dd></div>
+          <div><dt>Fee <small>3%, min $2.00</small></dt><dd id="q-fee">-</dd></div>
+          <div class="total"><dt>Total you pay</dt><dd id="q-total">-</dd></div>
+        </dl>
+        <p id="quote-note" class="quote-note">Enter an amount between $10.00 and $1,000.00.</p>
+
+        <button id="send" class="btn-primary" type="submit">Send transfer</button>
+        <div id="result" class="notice" aria-live="polite"></div>
+      </form>
+    </section>
+  </div>
+
+  <main class="wrap list-section" aria-labelledby="list-title">
+    <div class="list-head">
+      <div>
+        <h2 id="list-title">Transfers</h2>
+        <p id="list-sub" class="muted">Newest first.</p>
+      </div>
+      <div id="filters" class="filters" role="group" aria-label="Filter by status"></div>
+    </div>
+    <div id="list-message" class="notice" aria-live="polite"></div>
+    <ol id="transfers" class="transfers"></ol>
+    <div id="empty" class="empty" hidden>
+      <p class="empty-title">No transfers here yet</p>
+      <p class="muted">Transfers you send will show up in this list.</p>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Built for the Wiremit Graduate Trainee practical.</span>
+    <a href="/docs">API reference</a>
+  </footer>
+</body>
+</html>
