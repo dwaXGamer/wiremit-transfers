@@ -1,11 +1,11 @@
--- seed.sql: sample data (all names fake, all emails on example.com)
+-- seed.sql: sample data. No real customer data: every email is on example.com, a domain reserved for examples.
 -- Dates are relative to now(), so the reporting queries return rows on any day.
 
 INSERT INTO customers (full_name, email, created_at) VALUES
-    ('Tendai Moyo',    'tendai.moyo@example.com',    now() - interval '120 days'),  -- id 1
-    ('Rudo Ncube',     'rudo.ncube@example.com',     now() - interval '90 days'),   -- id 2
-    ('Farai Chikomo',  'farai.chikomo@example.com',  now() - interval '60 days'),   -- id 3
-    ('Nyasha Dube',    'nyasha.dube@example.com',    now() - interval '5 days');    -- id 4, never sends
+    ('Dwayne Mhlanga', 'dwayne.mhlanga@example.com', now() - interval '120 days'),  -- id 1
+    ('Rumbi Reed',     'rumbi.reed@example.com',     now() - interval '90 days'),   -- id 2
+    ('Calvin West',    'calvin.west@example.com',    now() - interval '60 days'),   -- id 3
+    ('Nyasha Ncube',   'nyasha.ncube@example.com',   now() - interval '5 days');    -- id 4, never sends
 
 INSERT INTO recipients (customer_id, full_name, phone) VALUES
     (1, 'Chipo Moyo',     '+263771000001'),  -- id 1

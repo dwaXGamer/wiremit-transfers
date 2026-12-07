@@ -1,6 +1,6 @@
 """API tests. They use the sample data from seed.sql:
 
-customer 1 (Tendai) owns recipients 1 and 2, customer 2 (Rudo) owns recipient 3,
+customer 1 (Dwayne) owns recipients 1 and 2, customer 2 (Rumbi) owns recipient 3,
 customer 4 (Nyasha) has no transfers. Transfer 1 is PENDING, transfer 4 is PAID.
 """
 
@@ -226,7 +226,7 @@ def test_list_unknown_customer_gives_404(client):
 def test_list_customers(client):
     response = client.get("/customers")
     assert response.status_code == 200
-    assert response.json()[0] == {"id": 1, "fullName": "Tendai Moyo"}
+    assert response.json()[0] == {"id": 1, "fullName": "Dwayne Mhlanga"}
     assert "email" not in response.json()[0]  # names only, no personal contact details
 
 
@@ -253,3 +253,23 @@ def test_api_docs_still_work(client):
     response = client.get("/docs")
     assert response.status_code == 200
     assert "Content-Security-Policy" not in response.headers
+
+
+# ---------------------------------------------------------------- GET /quote
+
+
+def test_quote(client):
+    response = client.get("/quote", params={"amount": "101.50"})
+    assert response.status_code == 200
+    assert response.json() == {"amount": "101.50", "fee": "3.05", "total": "104.55"}
+
+
+def test_quote_uses_minimum_fee(client):
+    assert client.get("/quote", params={"amount": "10"}).json()["fee"] == "2.00"
+
+
+@pytest.mark.parametrize("amount", ["5", "1000.01", "abc", "10.005", ""])
+def test_quote_rejects_bad_amount(client, amount):
+    response = client.get("/quote", params={"amount": amount})
+    assert response.status_code == 400
+    assert response.json()["details"][0]["field"] == "amount"
