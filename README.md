@@ -34,10 +34,10 @@ To start again with fresh sample data: `docker compose down -v`, then `docker co
 **With Docker only** (nothing to install):
 
 ```bash
-docker compose --profile test run --rm tests
+docker compose --profile test run --rm --build tests
 ```
 
-This runs all tests inside a container against a separate `wiremit_test` database in the same PostgreSQL, so the demo data is never touched.
+This runs all tests inside a container against a separate `wiremit_test` database in the same PostgreSQL, so the demo data is never touched. `--build` makes sure the tests run on your latest code, not on an older test image.
 
 **On your machine** (Python 3.12+), against any PostgreSQL that has a database whose name ends in `_test` (its contents get wiped):
 
