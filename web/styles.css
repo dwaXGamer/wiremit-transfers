@@ -239,6 +239,27 @@ legend, .field-label { display: block; font-size: 0.8rem; font-weight: 600; colo
 .empty { text-align: center; padding: 40px 20px; background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius-card); }
 .empty-title { font-weight: 700; margin: 0 0 4px; }
 
+/* ------------------------------------------------------------ reports */
+
+.reports-section { padding-bottom: 24px; }
+.reports { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.report { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 20px; }
+.report h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1.05rem; }
+.report-tag {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px;
+  background: var(--teal-900); color: var(--green); font-size: 0.8rem; font-weight: 700;
+}
+.report > .muted { font-size: 0.82rem; margin-bottom: 12px; }
+.report-list { list-style: none; margin: 0; padding: 0; }
+.report-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 0; border-top: 1px solid var(--line);
+}
+.report-row .who { min-width: 0; }
+.report-row .money { flex-shrink: 0; }
+.report-row .money span { white-space: nowrap; }
+.report-empty { padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
 .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 0.82rem; padding-top: 24px; padding-bottom: 40px; }
 .foot a { color: var(--teal-900); font-weight: 600; }
 
@@ -247,6 +268,7 @@ legend, .field-label { display: block; font-size: 0.8rem; font-weight: 600; colo
 @media (max-width: 920px) {
   /* minmax(0, 1fr) lets the column shrink to the screen instead of growing to fit its widest child */
   .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .reports { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Phones: everything stacks; filters wrap onto new lines (no sideways scrolling). */

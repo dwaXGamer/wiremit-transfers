@@ -219,6 +219,7 @@ async function createTransfer(event) {
   setQuote(null);
   setQuoteNote("Enter an amount between $10.00 and $1,000.00.");
   await loadTransfers();
+  loadReports();
 }
 
 // ------------------------------------------------------------------ transfers list
@@ -302,11 +303,47 @@ async function cancelTransfer(id, ...buttons) {
   buttons.forEach((b) => (b.disabled = true));
   const result = await api(`/transfers/${id}/cancel`, { method: "PATCH" });
   await loadTransfers(); // reload first, so the list shows the real status
+  loadReports();
   if (result.ok) {
     showNotice($("#list-message"), "ok", `Transfer #${id} cancelled.`);
   } else {
     showError($("#list-message"), result); // e.g. 409 if it was paid or cancelled meanwhile
   }
+}
+
+// ------------------------------------------------------------------ reports (queries.sql)
+
+// Shows the three Task 1 queries. The API runs the exact SQL in queries.sql.
+async function loadReports() {
+  const result = await api("/reports");
+  const box = $("#reports-message");
+  box.replaceChildren();
+  if (!result.ok) {
+    ["#report-a", "#report-b", "#report-c"].forEach((id) => $(id).replaceChildren());
+    return showError(box, result);
+  }
+
+  const { pendingOverOneHour, monthlyTotals, neverSent } = result.body;
+  fillReport("#report-a", pendingOverOneHour, (r) =>
+    reportRow(`${r.customer} to ${r.recipient}`, `#${r.id} · since ${dateFormat.format(new Date(r.createdAt))}`, money(r.total), `${money(r.amount)} + ${money(r.fee)} fee`),
+  );
+  fillReport("#report-b", monthlyTotals, (r) =>
+    reportRow(r.fullName, `Customer #${r.id}`, money(r.totalAmount), `${money(r.totalFees)} in fees`),
+  );
+  fillReport("#report-c", neverSent, (r) => reportRow(r.fullName, `Customer #${r.id}`));
+}
+
+function fillReport(selector, rows, toRow) {
+  const items = rows.length ? rows.map(toRow) : [el("li", { className: "report-empty", text: "None right now." })];
+  $(selector).replaceChildren(...items);
+}
+
+function reportRow(title, subtitle, amount, amountNote) {
+  const children = [el("div", { className: "who" }, [el("strong", { text: title }), el("span", { text: subtitle })])];
+  if (amount) {
+    children.push(el("div", { className: "money" }, [el("strong", { text: amount }), el("span", { text: amountNote })]));
+  }
+  return el("li", { className: "report-row" }, children);
 }
 
 // ------------------------------------------------------------------ start
@@ -315,7 +352,9 @@ $("#customer").addEventListener("change", customerChanged);
 $("#recipient-list").addEventListener("change", updateReceivesLabel);
 $("#amount").addEventListener("input", amountChanged);
 $("#new-transfer").addEventListener("submit", createTransfer);
+$("#refresh-reports").addEventListener("click", loadReports);
 
 checkHealth();
 setInterval(checkHealth, 30000);
 loadCustomers();
+loadReports();

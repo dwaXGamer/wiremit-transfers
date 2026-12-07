@@ -86,6 +86,34 @@
     </div>
   </main>
 
+  <section class="wrap reports-section" aria-labelledby="reports-title">
+    <div class="list-head">
+      <div>
+        <h2 id="reports-title">Reports</h2>
+        <p class="muted">The three queries from queries.sql, run live on the database for all customers.</p>
+      </div>
+      <button type="button" id="refresh-reports" class="btn-ghost">Refresh</button>
+    </div>
+    <div id="reports-message" class="notice" aria-live="polite"></div>
+    <div class="reports">
+      <article class="report">
+        <h3><span class="report-tag">a</span>Pending for over 1 hour</h3>
+        <p class="muted">Oldest first: the longest wait is the most urgent.</p>
+        <ol id="report-a" class="report-list"></ol>
+      </article>
+      <article class="report">
+        <h3><span class="report-tag">b</span>This month's totals</h3>
+        <p class="muted">Pending and paid only, Harare calendar month. Highest first.</p>
+        <ol id="report-b" class="report-list"></ol>
+      </article>
+      <article class="report">
+        <h3><span class="report-tag">c</span>Never sent a transfer</h3>
+        <p class="muted">Customers who have not made a single transfer.</p>
+        <ol id="report-c" class="report-list"></ol>
+      </article>
+    </div>
+  </section>
+
   <footer class="wrap foot">
     <span>Built for the Wiremit Graduate Trainee practical.</span>
     <a href="/docs">API reference</a>

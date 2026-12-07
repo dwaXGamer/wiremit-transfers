@@ -1,5 +1,7 @@
 # Wiremit Transfers Service
 
+[![CI](https://github.com/dwaXGamer/wiremit-transfers/actions/workflows/ci.yml/badge.svg)](https://github.com/dwaXGamer/wiremit-transfers/actions/workflows/ci.yml)
+
 The first version of a transfers service: customers send USD to recipients they have saved. Wiremit charges 3% of the amount, never less than USD 2.00, and amounts must be between USD 10 and USD 1,000.
 
 It has a PostgreSQL database, a REST API (Python, FastAPI), automated tests against a real database, a small web page, and a Docker setup with CI.
@@ -59,6 +61,8 @@ docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < q
 2. Total amount and fees per customer for this month, highest first
 3. Customers who have never sent a transfer
 
+The same three results are also on the web page, under **Reports**. They update as soon as you create or cancel a transfer.
+
 The sample data uses dates relative to `now()` (for example `now() - interval '3 hours'`), so all three queries return rows on any day you run them.
 
 ## Where I focused, and why
@@ -86,6 +90,7 @@ Extra read-only endpoints used by the web page:
 | `GET /quote?amount=` | The fee and total for an amount, without saving anything. The page calls it while you type, so the browser never does money maths. |
 | `GET /customers` | Customer ids and names (no emails) |
 | `GET /customers/{id}/recipients` | A customer's saved recipients |
+| `GET /reports` | The three Task 1 queries, for the page's Reports section. It runs the exact SQL in `queries.sql` (one copy of each query), and leaves emails out. |
 
 Every error has the same shape: `{"error": "message"}`, plus a `details` list (field and message) for invalid input.
 
@@ -134,6 +139,7 @@ app/fees.py                         Task 2: the fixed fee calculation
 app/main.py                         Task 3: the API endpoints and error handling
 app/models.py                       Request and response shapes (validation)
 app/db.py                           Database settings from environment variables, connection pool
+app/reports.py                      Loads the three queries from queries.sql for GET /reports
 tests/                              Fee unit tests and API tests against real PostgreSQL
 web/                                The web page (HTML, CSS, JavaScript, self-hosted Inter font)
 Dockerfile, docker-compose.yml      Task 4: image and one-command startup
