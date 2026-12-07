@@ -1,0 +1,65 @@
+# Starts the database and the API with one command:
+#   cp .env.example .env
+#   docker compose up --build
+# Values like ${DB_PASSWORD} come from the .env file.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:?set DB_NAME in .env}
+      POSTGRES_USER: ${DB_USER:?set DB_USER in .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      # Run once, on the first start with an empty database, in file name order.
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./docker/create-test-database.sql:/docker-entrypoint-initdb.d/03-create-test-database.sql:ro
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    # No "ports": the database is only reachable inside Docker's network, not from outside.
+
+  api:
+    build:
+      context: .
+      target: runtime
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy # wait until Postgres accepts connections
+    restart: unless-stopped
+    # Hardening: the app never writes to disk and needs no special Linux powers.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Runs the test suite against a separate test database inside the same Postgres:
+  #   docker compose --profile test run --rm tests
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: test
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: wiremit_test
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

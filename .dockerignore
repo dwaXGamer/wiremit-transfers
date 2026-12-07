@@ -1,0 +1,10 @@
+# Keep the build context small, and never send secrets or local junk to Docker.
+.git
+.github
+.venv
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.md
+docker-compose.yml
