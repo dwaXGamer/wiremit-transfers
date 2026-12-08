@@ -2,17 +2,17 @@
 -- Dates are relative to now(), so the reporting queries return rows on any day.
 
 INSERT INTO customers (full_name, email, created_at) VALUES
-    ('Tendai Moyo',    'tendai.moyo@example.com',    now() - interval '120 days'),  -- id 1
-    ('Rudo Ncube',     'rudo.ncube@example.com',     now() - interval '90 days'),   -- id 2
-    ('Farai Chikomo',  'farai.chikomo@example.com',  now() - interval '60 days'),   -- id 3
-    ('Tariro Dube',    'tariro.dube@example.com',    now() - interval '5 days');    -- id 4, never sends
+    ('Grace Thompson', 'grace.thompson@example.com', now() - interval '120 days'),  -- id 1
+    ('Tinashe Moyo',   'tinashe.moyo@example.com',   now() - interval '90 days'),   -- id 2
+    ('James Carter',   'james.carter@example.com',   now() - interval '60 days'),   -- id 3
+    ('Ruvimbo Dube',   'ruvimbo.dube@example.com',   now() - interval '5 days');    -- id 4, never sends
 
 INSERT INTO recipients (customer_id, full_name, phone) VALUES
     (1, 'Kuda Banda',     '+263771000001'),  -- id 1
     (1, 'Rumbi Reed',     '+263772000002'),  -- id 2
     (2, 'Calvin West',    '+263773000003'),  -- id 3
     (3, 'Nyasha Ncube',   '+263774000004'),  -- id 4
-    (3, 'Simba Chikomo',  '+263775000005');  -- id 5
+    (3, 'Oliver Bennett', '+263775000005');  -- id 5
 
 -- Fee and total are worked out from the amount here (3%, minimum 2.00,
 -- rounded half up to cents), so the sample rows can never disagree with the rule.

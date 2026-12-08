@@ -1,7 +1,7 @@
 """API tests. They use the sample data from seed.sql:
 
-customer 1 (Tendai) owns recipients 1 and 2, customer 2 (Rudo) owns recipient 3,
-customer 4 (Tariro) has no transfers. Transfer 1 is PENDING, transfer 4 is PAID.
+customer 1 (Grace) owns recipients 1 and 2, customer 2 (Tinashe) owns recipient 3,
+customer 4 (Ruvimbo) has no transfers. Transfer 1 is PENDING, transfer 4 is PAID.
 """
 
 from datetime import datetime
@@ -229,7 +229,7 @@ def test_list_unknown_customer_gives_404(client):
 def test_list_customers(client):
     response = client.get("/customers")
     assert response.status_code == 200
-    assert response.json()[0] == {"id": 1, "fullName": "Tendai Moyo"}
+    assert response.json()[0] == {"id": 1, "fullName": "Grace Thompson"}
     assert "email" not in response.json()[0]  # names only, no personal contact details
 
 
@@ -286,7 +286,7 @@ def test_reports_pending_over_one_hour(client):
     rows = client.get("/reports").json()["pendingOverOneHour"]
     # Transfers 1 (3 hours old) and 2 (90 minutes). Transfer 3 is only 10 minutes old.
     assert [r["id"] for r in rows] == [1, 2]
-    assert rows[0]["customer"] == "Tendai Moyo"
+    assert rows[0]["customer"] == "Grace Thompson"
     assert rows[0]["recipient"] == "Kuda Banda"
     assert rows[0]["total"] == "103.00"
 
@@ -298,15 +298,15 @@ def test_reports_monthly_totals(client):
     rows = client.get("/reports").json()["monthlyTotals"]
     # FAILED (500) and CANCELLED (300) transfers are not counted.
     assert rows == [
-        {"id": 2, "fullName": "Rudo Ncube", "totalAmount": "1250.50", "totalFees": "37.52"},
-        {"id": 1, "fullName": "Tendai Moyo", "totalAmount": "216.67", "totalFees": "7.00"},
-        {"id": 3, "fullName": "Farai Chikomo", "totalAmount": "10.00", "totalFees": "2.00"},
+        {"id": 2, "fullName": "Tinashe Moyo", "totalAmount": "1250.50", "totalFees": "37.52"},
+        {"id": 1, "fullName": "Grace Thompson", "totalAmount": "216.67", "totalFees": "7.00"},
+        {"id": 3, "fullName": "James Carter", "totalAmount": "10.00", "totalFees": "2.00"},
     ]
 
 
 def test_reports_never_sent_shares_no_email(client):
     rows = client.get("/reports").json()["neverSent"]
-    assert rows == [{"id": 4, "fullName": "Tariro Dube"}]
+    assert rows == [{"id": 4, "fullName": "Ruvimbo Dube"}]
 
 
 def test_reports_follow_a_cancel(client):
