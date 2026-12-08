@@ -150,6 +150,6 @@ Dockerfile, docker-compose.yml      Task 4: image and one-command startup
 
 Everything in the brief is done. The items above under "What I would do next" are deliberately left out of this first version.
 
-## Notes
+## How I worked
 
-AI tools were used during development, as the brief allows. I have reviewed every line and can explain each decision.
+I used an AI assistant as a pair programmer, which the brief allows. I chose where to focus and steered each step. I tested every part against a real PostgreSQL database, including deliberately bad input, a database outage and ten simultaneous cancels. I went through every file until I could explain each line and the reason for each choice.
