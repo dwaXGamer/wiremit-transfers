@@ -287,7 +287,7 @@ def test_reports_pending_over_one_hour(client):
     # Transfers 1 (3 hours old) and 2 (90 minutes). Transfer 3 is only 10 minutes old.
     assert [r["id"] for r in rows] == [1, 2]
     assert rows[0]["customer"] == "Tendai Moyo"
-    assert rows[0]["recipient"] == "Dwayne Mhlanga"
+    assert rows[0]["recipient"] == "Kuda Banda"
     assert rows[0]["total"] == "103.00"
 
 

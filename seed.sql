@@ -8,7 +8,7 @@ INSERT INTO customers (full_name, email, created_at) VALUES
     ('Tariro Dube',    'tariro.dube@example.com',    now() - interval '5 days');    -- id 4, never sends
 
 INSERT INTO recipients (customer_id, full_name, phone) VALUES
-    (1, 'Dwayne Mhlanga', '+263771000001'),  -- id 1
+    (1, 'Kuda Banda',     '+263771000001'),  -- id 1
     (1, 'Rumbi Reed',     '+263772000002'),  -- id 2
     (2, 'Calvin West',    '+263773000003'),  -- id 3
     (3, 'Nyasha Ncube',   '+263774000004'),  -- id 4
