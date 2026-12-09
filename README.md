@@ -160,4 +160,4 @@ Everything in the brief is done. The items above under "What I would do next" ar
 
 I used an AI assistant as a pair programmer, which the brief allows. I chose where to focus and steered each step. I tested every part against a real PostgreSQL database, including deliberately bad input, a database outage and ten simultaneous cancels. I went through every file until I could explain each line and the reason for each choice.
 
-Time spent: about 5 hours across two sessions.
+Time spent: about 5 hours in total.
