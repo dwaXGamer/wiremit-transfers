@@ -57,6 +57,12 @@ The tests refuse to run on a database whose name does not end in `_test`, becaus
 docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < queries.sql
 ```
 
+On Windows PowerShell, which does not support `<`:
+
+```powershell
+Get-Content queries.sql | docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+```
+
 1. PENDING transfers older than 1 hour, with customer and recipient names
 2. Total amount and fees per customer for this month, highest first
 3. Customers who have never sent a transfer
@@ -153,3 +159,5 @@ Everything in the brief is done. The items above under "What I would do next" ar
 ## How I worked
 
 I used an AI assistant as a pair programmer, which the brief allows. I chose where to focus and steered each step. I tested every part against a real PostgreSQL database, including deliberately bad input, a database outage and ten simultaneous cancels. I went through every file until I could explain each line and the reason for each choice.
+
+Time spent: about 5 hours across two sessions.
