@@ -158,6 +158,6 @@ Everything in the brief is done. The items above under "What I would do next" ar
 
 ## How I worked
 
-I used an AI assistant as a pair programmer, which the brief allows. I chose where to focus and steered each step. I tested every part against a real PostgreSQL database, including deliberately bad input, a database outage and ten simultaneous cancels. I went through every file until I could explain each line and the reason for each choice.
+I built this with an AI assistant as a pair programmer, which the brief allows. I chose what to focus on, the backend and the Docker setup, and made the calls along the way. I tested everything against a real PostgreSQL database, including bad input, the database being down, and ten cancels arriving at the same moment.
 
-Time spent: about 5 hours in total.
+Time spent: about 5 hours over three days, most of it on Monday evening.
