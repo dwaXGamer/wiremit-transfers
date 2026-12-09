@@ -1,0 +1,4 @@
+# Keep Linux line endings on every OS, so files mounted into containers stay identical.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
